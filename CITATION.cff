@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite the Zenodo DOI of the specific paper you use."
+type: dataset
+title: "Kazamibeau Finite-Height Zeta Certificate (2000 < T <= 8000)"
+abstract: "Computer-assisted Guinand-Weil pair-exclusion certificate data and scripts for the band 2000 < T <= 8000, from The Kazamibeau Field: Prime Phase DNA (Zenodo 10.5281/zenodo.22088542). Finite-height only; not an all-height proof of RH. Not peer-reviewed."
+authors:
+  - family-names: Onweller
+    given-names: Stephanie L.
+    affiliation: "The Matthews Resonance Laboratory"
+    email: stephanie@thematthewsresonance.com
+repository-code: "https://github.com/stephanieonweller-stack/kazamibeau-finite-height-certificate"
+url: "https://thematthewsresonance.com"
+license: CC-BY-4.0
+date-released: 2026-12-05
+keywords:
+  - Riemann zeta function
+  - zeros on the critical line
+  - interval arithmetic
+  - Guinand-Weil explicit formula
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "The Kazamibeau Field: Prime Phase DNA"
+  authors:
+    - family-names: Onweller
+      given-names: Stephanie L.
+  doi: 10.5281/zenodo.22088542
+  year: 2026
+  publisher:
+    name: Zenodo

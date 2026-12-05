@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newenvironment{resultbox}[1][]%
+{\begin{center}\begin{minipage}{0.94\linewidth}\hrule\vspace{0.5em}\ifx\relax#1\relax\else\textbf{#1}\par\medskip\fi}%
+{\vspace{0.5em}\hrule\end{minipage}\end{center}}
+\begin{document}
+\setcounter{page}{109}
+
+\section*{POST-I.111 SUPPLEMENT --- RIEMANN ZERO LOCATION AND STRIP-SAFE PAIR EXCLUSION}
+\addcontentsline{toc}{section}{Post-I.111 Supplement --- Riemann Zero Location and Strip-Safe Pair Exclusion}
+
+\paragraph{Status and scope.}
+This supplement records work performed after I.111 on 24 August 2026.  It does not alter the native definitions, finite-prime identities, fold theorem, symbolic language, wall--zero exchange law, or finite genealogy stated in I.1--I.111.  It adds a logically separate Riemann-comparison program.  The principal result is a computer-assisted \emph{finite-height} pair-exclusion certificate on
+\[
+2000<T\le 8000.
+\]
+It is not an all-height proof of the Riemann Hypothesis.  The earlier statement that Riemann/\(\xi\) objects are unnecessary for the native finite-prime results remains true; the present supplement intentionally studies an external spectral comparison.
+
+\subsection*{I.112 Prospective \(F_2\)-basin zero architecture}
+\textbf{Status: FINITE-DOMAIN PROSPECTIVE COMPUTATION; HISTORICAL DEVELOPMENT CAVEATS RETAINED}
+
+For the frozen native parameters
+\[
+c=1.75,\qquad P_{\max}=10^5,\qquad \Delta T=0.025,
+\]
+consider the connected components of \(\{F_2<0\}\) on successive height bands.  The first 2000--3000 extension was generated before the corresponding zeta-zero reveal at the parent-cell level.  The stronger statement ``every connected \(F_2<0\) basin is zero-bearing'' was formulated after inspection of the one parent-cell miss and is therefore exploratory on that first band.  Subsequent bands froze the \(F_2\)-basin rule before reveal.
+
+The cumulative finite corpus through \(T=8000\) contains
+\[
+\boxed{5851\text{ connected }F_2\text{-negative basins}}
+\]
+and
+\[
+\boxed{6313\text{ ordinary nontrivial zero ordinates in the scored bands}.}
+\]
+The observed basin occupancy distribution is
+\[
+\boxed{5391\times 1+458\times 2+2\times 3=6313.}
+\]
+Every scored basin is occupied and every scored zero ordinate lies in the \(F_2<0\) union on the tested bands.
+
+The prospective chronology is important:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Band & \(F_2<0\) basins & zeros & occupied & occupancy pattern\\
+\midrule
+2000--3000 & 900 & 952 & 900/900 & 848 single, 52 double\\
+3000--4000 & 934 & 1005 & 934/934 & 863 single, 71 double\\
+4000--5000 & 976 & 1046 & 976/976 & 906 single, 70 double\\
+5000--6000 & 996 & 1078 & 996/996 & 915 single, 80 double, 1 triple\\
+6000--7000 & 1012 & 1105 & 1012/1012 & 919 single, 93 double\\
+7000--8000 & 1033 & 1127 & 1033/1033 & 940 single, 92 double, 1 triple\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 4000--5000 band was the first band on which both the basin census and a width-based one-versus-two occupancy rule were frozen before reveal.  It scored 976/976 occupancies correctly.  The later 5000--6000 band falsified the universal one-or-two rule by producing the first three-zero basin.  That falsification is retained and is not repaired by redefining the basin.
+
+\subsection*{I.113 Prime-power count bridge and empirical integer coordinate}
+\textbf{Status: EXACT ARITHMETIC FORM + FINITE-DOMAIN EMPIRICAL COUNT LAW}
+
+The prime-only weighted cosine field has the same arithmetic Fourier structure as the real logarithmic derivative of zeta but omits prime powers.  Restoring the von Mangoldt support gives the fixed-bandwidth bridge
+\[
+\mathcal J_*(B)=
+-\frac1\pi
+\sum_{p^k\le 10^5}
+\frac{\log p}{p^{k/2}}
+\exp\!\left[-\frac{\log^2(p^k)}{A_B^2}\right]
+\frac{\sin(R\log p^k)-\sin(L\log p^k)}{\log p^k},
+\]
+for \(B=[L,R]\), with \(A_B\) the frozen local Gaussian bandwidth.  This is the arithmetic form expected from a Gaussian-smoothed explicit formula.
+
+Define
+\[
+Q(B)=\frac{\theta(R)-\theta(L)}{\pi}+\mathcal J_*(B),
+\]
+where \(\theta\) is the Riemann--Siegel theta function.  On the already-scored corpus the empirical integer rule
+\[
+\boxed{N_{\rm pred}(B)=\left\lfloor Q(B)+\frac{2}{\pi}\right\rfloor}
+\]
+reproduces all 5851 observed occupancies.  The same rule was frozen before reveal on 6000--7000 and 7000--8000 and scored
+\[
+1012/1012\qquad\text{and}\qquad 1033/1033
+\]
+respectively, including a prospectively predicted three-zero basin in the latter band.
+
+This floor law is \emph{not} promoted to an analytic theorem.  Its smallest observed lower decision margin is only about
+\[
+0.010120573297,
+\]
+so a small uncontrolled smoothing correction could change exact rounding.  The stronger proof route below deliberately avoids relying on exact rounding.
+
+\subsection*{I.114 Strip-safe Guinand--Weil pair-exclusion mechanism}
+\textbf{Status: ANALYTIC DERIVATION AUDITED; FINITE ARITHMETIC INTERVAL-CERTIFIED}
+
+Let \(I=[L,R]\) be one frozen basin or complementary gap, and set
+\[
+m=\frac{L+R}{2},\qquad w=\frac{R-L}{2}.
+\]
+For an admissible parameter \(0<a<\pi/2\), define
+\[
+h_I(z)=A_I\,\operatorname{sech}^2\!\bigl(a(z-m)\bigr),
+\]
+where \(A_I\) is chosen so that
+\[
+\Re h_I(x+iy)\ge 1
+\qquad
+(L\le x\le R,\ |y|\le \tfrac12).
+\]
+For basin certificates \(a=1.1\).  Gap certificates use the frozen admissible grid \(a\in\{0.9,1.1,1.3\}\).
+
+Writing \(X=a(x-m)\) and \(Y=ay\),
+\[
+\Re\operatorname{sech}^2(X+iY)
+=
+\frac{\cosh^2X\cos^2Y-\sinh^2X\sin^2Y}
+{(\sinh^2X+\cos^2Y)^2}.
+\]
+Because \(|Y|<\pi/4\), the numerator is
+\[
+\cos^2Y+\sinh^2X\cos(2Y)>0.
+\]
+Thus the real part is positive throughout the full transverse displacement corresponding to the critical strip.  This is the crucial difference from a real-axis-only Gaussian majorant: an off-critical zero cannot evade the test by moving horizontally.
+
+For an off-critical zero \(\rho=\beta+i\gamma\), the functional equation and conjugation produce the reflected zero \(1-\beta+i\gamma\).  Their spectral arguments are conjugate and the pair contributes at least
+\[
+2
+\]
+to the real spectral sum whenever \(\gamma\in I\).
+
+With Fourier convention
+\[
+\widehat h(v)=\int_{-\infty}^{\infty}h(t)e^{-2\pi i tv}\,dt,
+\]
+one has
+\[
+\widehat h_I(v)=
+A_I e^{-2\pi i m v}
+\frac{2\pi^2v/a^2}{\sinh(\pi^2v/a)}.
+\]
+At \(v=\log n/(2\pi)\), the arithmetic term in the unconditional Guinand--Weil formula becomes
+\[
+P_I=
+\frac{A_I}{a^2}
+\sum_{n\ge2}
+\frac{\Lambda(n)\log n}{\sqrt n}
+\frac{\cos(m\log n)}{\sinh\!\left(\frac{\pi\log n}{2a}\right)}.
+\]
+The complete spectral upper bound is written schematically as
+\[
+U_I=\operatorname{Arch}_I+\operatorname{Pole}_I-P_I,
+\]
+with a finite prime-power evaluation through \(10^5\) and a rigorous positive tail bound.
+
+Because \(a<\pi/2\),
+\[
+\frac{1}{\sinh(\pi\log n/(2a))}
+\sim 2n^{-\pi/(2a)},
+\]
+so the prime-power series is absolutely convergent.  With \(P=10^5\), \(c_a=\pi/(2a)\), \(s=1/2+c_a>1\), \(\Lambda(n)\le\log n\), and
+\[
+\frac1{\sinh(c_a\log n)}
+\le
+\frac{2n^{-c_a}}{1-P^{-2c_a}},
+\]
+the omitted tail is bounded by
+\[
+\frac{2A_I/a^2}{1-P^{-2c_a}}
+\sum_{n>P}(\log n)^2n^{-s},
+\]
+and the positive sum is bounded by its first term plus
+\[
+P^{1-s}
+\left[
+\frac{(\log P)^2}{s-1}
++\frac{2\log P}{(s-1)^2}
++\frac{2}{(s-1)^3}
+\right].
+\]
+
+The archimedean term is bounded using
+\[
+\psi(z)=\log z-\frac{1}{2z}-\frac{1}{12z^2}+R(z),
+\]
+together with the complex remainder estimate for the first omitted \(1/(120z^4)\) term, and the exact \(\operatorname{sech}^2\) mass identities
+\[
+\int h_I(t)\,dt=\frac{2A_I}{a},
+\qquad
+\int |t-m|h_I(t)\,dt=\frac{2A_I\log2}{a^2}.
+\]
+An independent direct-digamma quadrature on the twenty weakest basin cases remained below the analytic envelope in all twenty; the smallest envelope surplus was approximately
+\[
+1.1810197\times10^{-4}.
+\]
+
+\subsection*{I.115 Complete finite-band interval certificate}
+\textbf{Status: COMPLETE COMPUTER-ASSISTED FINITE-HEIGHT CERTIFICATE IN THE STATED ENVIRONMENT}
+
+Freeze the stored decimal endpoints as the partition itself.  Exact root certification of those decimals as \(F_2=0\) roots is not logically required for the pair-exclusion conclusion once the partition has been fixed; their native origin remains part of the construction provenance.
+
+There are
+\[
+5851\text{ basin intervals}+5852\text{ complementary gaps}=11703\text{ regions}.
+\]
+The finite prime-power sums for every one of those regions were evaluated with \texttt{mpmath.iv} interval arithmetic at 16 decimal-digit interval precision.  The consolidated result is
+\[
+\boxed{5851/5851\text{ basin inequalities pass}}
+\]
+and
+\[
+\boxed{5852/5852\text{ gap inequalities pass}.}
+\]
+No region fails.
+
+For a basin \(B\) with \(K_B\) witnessed critical-line zeros, the certified lower exclusion margin is
+\[
+K_B+2-U_B>0,
+\]
+with minimum
+\[
+\boxed{0.147318885508898.}
+\]
+Hence an additional off-critical reflected pair cannot fit in any certified basin.
+
+For a gap \(G\), guaranteed positive contribution from witnessed critical-line zeros in neighboring occupied basins is subtracted from the total strip-safe upper bound.  The certified residual unknown contribution satisfies
+\[
+U_{\rm unknown}(G)<2
+\]
+for all 5852 gaps, with minimum exclusion margin
+\[
+\boxed{0.322938696317582.}
+\]
+Hence no off-critical reflected pair can fit in any certified gap.
+
+The critical-line lower occupancy is witnessed independently by
+\[
+\boxed{6313}
+\]
+disjoint Hardy-\(Z\) sign-change brackets on the band.  All 6313 endpoint sign changes were re-evaluated at arbitrary precision; 58 coarse brackets touching a frozen boundary were separately resolved against that boundary, and the resulting basin witness counts agree with the stored occupancy census for 5851/5851 basins.  The proof uses these only as lower-bound witnesses; additional unlisted line zeros would consume more positive spectral capacity, not create room for an off-line pair.
+
+\begin{theorem}[Finite-band strip pair-exclusion certificate]
+Within the frozen partition of \(2000<T\le8000\), and under the audited Guinand--Weil normalization and the stated interval-arithmetic certificate, no reflected off-critical pair of nontrivial zeta zeros is compatible with the strip-safe spectral upper bounds in any basin or complementary gap.
+\end{theorem}
+
+\begin{resultbox}[Finite-height consequence]
+Basins and gaps cover the frozen band.  Therefore the certified pair-exclusion inequalities force every nontrivial zero in \(2000<T\le8000\) to lie on \(\Re s=1/2\), within the stated computer-assisted certificate.  This is a finite-height conclusion only.
+\end{resultbox}
+
+\paragraph{Certification level.}
+The analytic chain was separately audited line by line: the explicit-formula normalization, Fourier coefficient, strip positivity, pole estimate, absolutely convergent tail, archimedean envelope, and known-line subtraction all passed that audit.  The finite arithmetic sums for all 11703 regions are interval-enclosed.  This is not proof-assistant formalization and does not by itself establish correctness of an external interval-arithmetic implementation at the level of a formally verified kernel.
+
+\subsection*{I.116 What this does and does not prove}
+\textbf{Status: FINITE-HEIGHT THEOREM TARGET CLOSED; ALL-HEIGHT RIEMANN HYPOTHESIS OPEN}
+
+The present certificate answers the finite-band question ``can an off-critical reflected pair occur somewhere else in the strip at these heights?'' by exhausting both kinds of location: occupied native basins and the complementary gaps.
+
+It does \emph{not} prove the Riemann Hypothesis.  RH requires the same exclusion at every nontrivial-zero height without an upper bound on \(T\).  A finite-height verification, even a new one derived from the Kazamibeau partition, cannot imply an all-height statement.
+
+The first genuinely missing theorem is therefore an all-height uniformization of the finite-band mechanism.  A complete RH route would need, without importing a finite zero list:
+\begin{enumerate}[leftmargin=*]
+\item a cutoff-independent native partition/covering mechanism at arbitrary height;
+\item a uniform strip-safe Guinand--Weil upper bound whose tail and archimedean errors preserve the pair-exclusion margin;
+\item an analytic lower bound for critical-line occupancy in each required region (or an equivalent argument that exhausts total strip capacity) at arbitrary height.
+\end{enumerate}
+Only after these three ingredients are proved uniformly can the finite-band pair-exclusion theorem be promoted to an all-height RH proof.
+
+\paragraph{Reproducibility record.}
+The complete interval certification archive is
+\texttt{KAZAMIBEAU\_COMPLETE\_INTERVAL\_CERTIFICATION\_2000\_8000.zip},
+with SHA-256
+\begin{center}
+\texttt{8ba9d814e5006c17869ac1ad6273e5262786bc3d2c46d4505e68a2d38492befc}.
+\end{center}
+The archive includes the consolidated basin and gap interval certificates, complete status/manifest files, the audited analytic derivation, the Hardy-\(Z\) witness ledger, and the interval-certification scripts/chunks.
+
+\section*{Updated Final Status}
+The native Kazamibeau body I.1--I.111 remains finite-prime mathematics and retains its existing proof-status labels.  The post-I.111 Riemann comparison adds a separate finite-height computer-assisted theorem: on the frozen band \(2000<T\le8000\), the strip-safe explicit-formula bounds exclude an off-critical reflected pair in every partition region.  The all-height extension is open and is now the sharp Riemann-theoretic frontier.
+
+\end{document}

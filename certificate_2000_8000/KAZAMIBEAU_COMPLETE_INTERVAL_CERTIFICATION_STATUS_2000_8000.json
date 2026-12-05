@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-08-24T19:16:35.614739+00:00",
+  "band": "2000<T<=8000",
+  "interval_engine": "mpmath.iv, 16 decimal-digit interval precision in chunk certification; finite prime-power sums through 1e5",
+  "basins": {
+    "count": 5851,
+    "passed": 5851,
+    "failed": 0,
+    "minimum_certified_margin": 0.1473188855088979,
+    "worst_row": 2010
+  },
+  "gaps": {
+    "count": 5852,
+    "passed": 5852,
+    "failed": 0,
+    "minimum_certified_margin": 0.3229386963175817,
+    "worst_row": 5851
+  },
+  "regions_total": 11703,
+  "regions_passed": 11703,
+  "hardy_Z_witnesses": 6313,
+  "analytic_audit": "PASS on normalization/sign/strip positivity/pole/tail/archimedean/known-line subtraction; see KAZAMIBEAU_ANALYTIC_AUDIT_FINAL.md",
+  "scope": "finite-height computer-assisted certificate only; not an all-height proof of RH"
+}
